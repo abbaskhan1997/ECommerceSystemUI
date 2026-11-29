@@ -19,6 +19,7 @@ import { Checkout } from './pages/checkout/checkout';
 import { authGuard } from './guards/auth-guard';
 import { MyOrders } from './pages/my-orders/my-orders';
 import { AdminOrders } from './pages/admin-orders/admin-orders';
+import { SearchResults } from './pages/search-results/search-results';
 
 export const routes: Routes = [
   // Home: Customer and guest
@@ -124,4 +125,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data: { role: 'Admin' },
   },
+
+  {
+  path: 'search-results',
+  component: SearchResults,
+  canActivate: [authGuard],
+  data: { role: 'User' }
+},
+
 ];

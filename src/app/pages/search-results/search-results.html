@@ -1,0 +1,125 @@
+<div class="search-results-container">
+  <div class="results-header">
+    <h1>Search Results</h1>
+
+    @if (searchText() && !isLoading() && !errorMessage()) {
+      <p>Showing {{ totalResults() }} results for "{{ searchText() }}"</p>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div class="message">Searching...</div>
+
+  } @else if (errorMessage()) {
+    <div class="message error-message">
+      {{ errorMessage() }}
+    </div>
+
+  } @else if (!searchText()) {
+    <div class="message">Please enter a search term.</div>
+
+  } @else if (searchResults(); as results) {
+    @if (totalResults() === 0) {
+      <div class="message">No results found for "{{ searchText() }}".</div>
+    }
+
+    <!-- Schools -->
+    @if (results.schools.length > 0) {
+      <section class="results-section">
+        <h2>Schools ({{ results.schools.length }})</h2>
+
+        <div class="results-grid">
+          @for (school of results.schools; track school.id) {
+            <button type="button" class="result-card" (click)="openSchool(school)">
+              <h3>{{ school.name }}</h3>
+              <span class="view-link">View Classes →</span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Classes -->
+    @if (results.classes.length > 0) {
+      <section class="results-section">
+        <h2>Classes ({{ results.classes.length }})</h2>
+
+        <div class="results-grid">
+          @for (schoolClass of results.classes; track schoolClass.id) {
+            <button type="button" class="result-card" (click)="openClass(schoolClass)">
+              <h3>{{ schoolClass.name }}</h3>
+
+              <p>{{ schoolClass.schoolName }}</p>
+
+              <span class="view-link">View Categories →</span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Categories -->
+    @if (results.categories.length > 0) {
+      <section class="results-section">
+        <h2>Categories ({{ results.categories.length }})</h2>
+
+        <div class="results-grid">
+          @for (category of results.categories; track $index) {
+            <button type="button" class="result-card" (click)="openCategory(category)">
+              <h3>{{ category.name }}</h3>
+
+              <p>{{ category.schoolName }}</p>
+
+              @if (category.className) {
+                <p>{{ category.className }}</p>
+              }
+
+              <span class="view-link">View Products →</span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Products -->
+    @if (results.products.length > 0) {
+      <section class="results-section">
+        <h2>Products ({{ results.products.length }})</h2>
+
+        <div class="results-grid">
+          @for (product of results.products; track product.id) {
+            <article class="result-card product-card">
+              <!-- Product image -->
+              <div class="product-image">
+                @if (product.imageUrl) {
+                  <img [src]="'https://localhost:7223' + product.imageUrl" [alt]="product.name" />
+                } @else {
+                  <span>🛍️</span>
+                }
+              </div>
+
+              <!-- Product details -->
+              <div class="product-details">
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.schoolName }}</p>
+
+                @if (product.className) {
+                  <p>{{ product.className }}</p>
+                }
+
+                <p>{{ product.categoryName }}</p>
+
+                <p class="product-price">Rs. {{ product.price }}</p>
+
+                <button type="button" class="view-product-btn" (click)="openProduct(product)">
+                  View Details →
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+  }
+</div>
