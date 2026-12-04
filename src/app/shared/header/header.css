@@ -105,6 +105,46 @@
   flex-shrink: 0;
 }
 
+/* My Profile button */
+.header-actions .profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #eff6ff;
+  border: none;
+  border-radius: 7px;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+/* Profile icon */
+.profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #1d4ed8;
+}
+
+.profile-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Profile hover effect */
+
+.header-actions .profile-link:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1e40af;
+  transform: translateY(-1px);
+}
+
 /* Mobile responsive layout */
 @media (max-width: 600px) {
   .site-header {

@@ -1,0 +1,87 @@
+<div class="profile-container">
+
+  <!-- Page heading -->
+  <div class="profile-header">
+    <h1>My Profile</h1>
+    <p>Manage your personal information.</p>
+  </div>
+
+  <!-- Loading state -->
+  @if (isLoading()) {
+    <p class="loading-message">Loading profile...</p>
+  } @else {
+
+    <!-- Profile form -->
+    <form
+      class="profile-form"
+      #profileForm="ngForm"
+      (ngSubmit)="updateProfile()"
+    >
+
+      <!-- Full name -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [(ngModel)]="name"
+          required
+          maxlength="100"
+        />
+      </div>
+
+      <!-- Email address -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          email
+        />
+      </div>
+
+      <!-- Account role -->
+      <div class="form-group">
+        <label for="role">Account Role</label>
+
+        <input
+          id="role"
+          type="text"
+          [value]="role === 'User' ? 'Customer' : role"
+          readonly
+        />
+      </div>
+
+      <!-- Success message -->
+      @if (successMessage()) {
+        <div class="success-message">
+          {{ successMessage() }}
+        </div>
+      }
+
+      <!-- Error message -->
+      @if (errorMessage()) {
+        <div class="error-message">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Save button -->
+      <button
+        type="submit"
+        class="save-btn"
+        [disabled]="profileForm.invalid || isSaving() || !role"
+      >
+        {{ isSaving() ? 'Saving...' : 'Save Changes' }}
+      </button>
+
+    </form>
+  }
+
+</div>
